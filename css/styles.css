@@ -240,3 +240,7 @@ address { font-style: normal; }
 @media (max-width: 600px) { .walk-pop { font-size: .78rem; white-space: normal; width: 13.5em; padding: .45rem .75rem .5rem; border-radius: 10px; }
   .walk-pop strong { font-size: .88rem; } }
 @media (prefers-reduced-motion: reduce) { .walk-pop.on { animation-duration: .01s; } }
+.review-cta { text-align: center; margin-top: 1.75rem; }
+.review-ask { text-align: center; max-width: 640px; }
+.review-ask p { color: #34475a; }
+a[href*="g.page/r/"] svg { fill: #f2b01e; stroke: #c98d0a; }
