@@ -4,7 +4,10 @@
 (function () {
   var fig = document.querySelector('[data-walk]');
   if (!fig) return;
-  var routes = JSON.parse(fig.querySelector('script[type="application/json"]').textContent);
+  var data = JSON.parse(fig.querySelector('script[type="application/json"]').textContent);
+  var routes = data.routes, doors = data.doors || [];
+  var pop = fig.querySelector('.walk-pop');
+  var DOOR_PAUSE = 2600;
   var svg = fig.querySelector('svg.walk');
   var img = fig.querySelector('img');
   var btn = fig.querySelector('.walk-replay');
@@ -18,7 +21,27 @@
     return n;
   }
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function hidePop() { if (pop) { pop.classList.remove('on'); pop.hidden = true; } }
+  function showPop(door) {
+    if (!pop) return;
+    pop.style.left = (door[0] / 14) + '%';
+    pop.style.top = (door[1] / 8.4) + '%';
+    pop.hidden = false;
+    requestAnimationFrame(function () { pop.classList.add('on'); });
+  }
+  // Index of the last footstep before the route reaches a locked door, or -1
+  function doorStop(steps, L) {
+    var best = -1, bestD = L * 2.5, door = null;
+    doors.forEach(function (dr) {
+      steps.forEach(function (s, i) {
+        var d = Math.hypot(s.x - dr[0], s.y - dr[1]);
+        if (d < bestD) { bestD = d; best = i; door = dr; }
+      });
+    });
+    return best < 0 ? null : { i: best, door: door };
+  }
   function reset() {
+    hidePop();
     timers.forEach(clearTimeout); timers = [];
     while (svg.firstChild) svg.removeChild(svg.firstChild);
   }
@@ -80,10 +103,17 @@
         highlight(route);
         trail = el('g', {}, svg);
       }, t);
+      var stop = doorStop(steps, L), extra = 0;
       steps.forEach(function (s, i) {
-        later(function () { footprint(trail, s, L, route.color, false); }, t + 300 + i * stepMs);
+        later(function () { footprint(trail, s, L, route.color, false); }, t + 300 + i * stepMs + extra);
+        if (stop && i === stop.i) {
+          var at = t + 300 + i * stepMs + extra + stepMs;
+          later(function () { showPop(stop.door); }, at);
+          later(hidePop, at + DOOR_PAUSE - 250);
+          extra += DOOR_PAUSE;
+        }
       });
-      t += 300 + steps.length * stepMs + 1200;
+      t += 300 + steps.length * stepMs + extra + 1200;
     });
     later(function () {
       reset();
