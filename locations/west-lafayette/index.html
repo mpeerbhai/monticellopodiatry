@@ -59,11 +59,15 @@
     <div class="info"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><h3>Office hours</h3><table class="hours"><tr><th>Monday</th><td>9:00 AM – 5:00 PM</td></tr><tr><th>Tuesday</th><td>9:00 AM – 5:00 PM</td></tr><tr><th>Wednesday</th><td>9:00 AM – 5:00 PM</td></tr></table><p class="muted small">Closed all other days.</p></div></div>
     <div class="info"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="14.5" r=".5"/><circle cx="16.5" cy="14.5" r=".5"/></svg><div><h3>When you arrive</h3><p>Enter through the doors on the southwest side of the building, then give us a call at (765) 430-6963 and we will come let you in. <a href="#building-map">See the building map</a></p></div></div>
   </div>
-  <div class="wrap building-map" id="building-map">
+  <div class="wrap building-map" id="building-map" data-walk>
     <h2>Building map</h2>
     <p class="muted small">Tap the map to see it full size.</p>
-    <a href="/images/west-lafayette-podiatry-building-map.png" target="_blank" rel="noopener"><img src="/images/west-lafayette-podiatry-building-map.png" width="1400" height="840" loading="lazy"
-      alt="Map of the building at 1281 Win Hentschel Blvd, Suite 1579 showing the route from each of the four entrances to West Lafayette Podiatry. The south-west entrance is closest: walk in, turn right, and call (765) 430-6963 at the locked hallway door."></a>
+    <div class="walk-wrap">
+      <a href="/images/west-lafayette-podiatry-building-map.png" target="_blank" rel="noopener"><img src="/images/west-lafayette-podiatry-building-map.png" width="1400" height="840" loading="lazy"
+        alt="Map of the building at 1281 Win Hentschel Blvd, Suite 1579 showing the route from each of the four entrances to West Lafayette Podiatry. The south-west entrance is closest: walk in, turn right, and call (765) 430-6963 at the locked hallway door."></a>
+      <svg class="walk" viewBox="0 0 1400 840" aria-hidden="true"></svg><script type="application/json">[{"name": "South-West Entrance", "color": "#2a6fb0", "card": [931, 187, 457, 140], "points": [[324, 747], [324, 610], [418, 610], [418, 630]]}, {"name": "South-East Entrance", "color": "#1b2733", "card": [931, 340, 457, 108], "points": [[621, 747], [621, 610], [452, 610], [452, 630]]}, {"name": "North-West Entrance", "color": "#1b2733", "card": [931, 466, 457, 146], "points": [[333, 47], [333, 405], [375, 405], [375, 600], [428, 600], [428, 630]]}, {"name": "North-East Entrance", "color": "#1b2733", "card": [931, 624, 457, 128], "points": [[632, 123], [632, 600], [448, 600], [448, 630]]}]</script>
+    </div>
+    <p><button type="button" class="btn btn-ghost btn-sm walk-replay" hidden>Replay walking directions</button></p><script src="/js/walk.js" defer></script>
   </div>
   <div class="wrap"><iframe class="map-wide" src="https://maps.google.com/maps?q=West+Lafayette+Podiatry%2C+1281+Win+Hentschel+Blvd%2C+Suite+1579%2C+West+Lafayette%2C+IN+47906&amp;output=embed" title="Map to West Lafayette Podiatry" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
