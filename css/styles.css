@@ -236,7 +236,7 @@ address { font-style: normal; }
 .walk-pop::after { margin-left: -10px; margin-top: -1px; border-width: 11px 10px 0; border-top-color: #fff; }
 .walk-pop strong { display: block; color: #2a6fb0; font-size: 1.05rem; margin-bottom: .1rem; }
 .walk-pop span { display: block; }
-.walk-pop a { color: #1b2733; font-weight: 700; text-decoration: none; border-bottom: 2px solid #2a6fb0; }
-@media (max-width: 600px) { .walk-pop { font-size: .78rem; padding: .45rem .75rem .5rem; border-radius: 10px; }
+.walk-pop a { white-space: nowrap; color: #1b2733; font-weight: 700; text-decoration: none; border-bottom: 2px solid #2a6fb0; }
+@media (max-width: 600px) { .walk-pop { font-size: .78rem; white-space: normal; width: 13.5em; padding: .45rem .75rem .5rem; border-radius: 10px; }
   .walk-pop strong { font-size: .88rem; } }
 @media (prefers-reduced-motion: reduce) { .walk-pop.on { animation-duration: .01s; } }
