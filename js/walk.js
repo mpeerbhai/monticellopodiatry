@@ -9,7 +9,6 @@
   var img = fig.querySelector('img');
   var btn = fig.querySelector('.walk-replay');
   var NS = 'http://www.w3.org/2000/svg';
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var timers = [];
 
   function el(name, attrs, parent) {
@@ -97,12 +96,10 @@
   btn.addEventListener('click', play);
   btn.hidden = false;
 
-  if (reduce || !('IntersectionObserver' in window)) {
-    btn.textContent = 'Play walking directions';
-    return;
-  }
+  // Always start on its own once the map is mostly on screen; the button is only for replays
+  if (!('IntersectionObserver' in window)) { play(); return; }
   var io = new IntersectionObserver(function (entries) {
     if (entries[0].isIntersecting) { io.disconnect(); play(); }
-  }, { threshold: 0.6 });
+  }, { threshold: 0.35 });
   io.observe(img);
 })();
